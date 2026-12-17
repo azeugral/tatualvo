@@ -61,7 +61,7 @@ def par(n,t,d,a,b):
     return f'''<figure class="par" data-revela><div class="par__f"><div class="moldura"><img data-ed="Foto do desenho" src="assets/obras/p-{n}.webp" alt="{a}" width="900" height="1125" decoding="async"></div><div class="moldura"><img data-ed="Foto da tatuagem" src="assets/obras/s-{n}.webp" alt="{b}" width="900" height="1125" decoding="async"></div></div><figcaption><b data-ed="Nome">{t}</b><span data-ed="Detalhe">{d}</span></figcaption></figure>'''
 import json
 LD='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"TattooParlor","name":"Alvo Tattoo","alternateName":"Tatualvo","url":URL,"image":URL+"assets/img/og.jpg","logo":URL+"assets/img/favicon-192.png","telephone":"+55 41 99797-1226","email":"tatualvo@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Curitiba","addressRegion":"PR","addressCountry":"BR"},"founder":{"@type":"Person","name":"Alvaro"},"sameAs":["https://www.instagram.com/tatualvo/"]},ensure_ascii=False)+'</script>\n'
-idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem neotradicional e blackwork em Curitiba. Projetos exclusivos, com consultoria artística gratuita antes do sinal.',extra=LD)+topo('',1)+f'''<main id="conteudo">
+idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem neotradicional e blackwork em Curitiba. Projetos exclusivos, com consultoria artística gratuita antes do sinal.',extra='<meta name="google-site-verification" content="64Qj4-bcB7_rZH5G08DCsBFrPqE-J-4_eyNy5Hac4qU">\n'+LD)+topo('',1)+f'''<main id="conteudo">
 <section class="abertura" aria-label="Abertura" data-ed-secao="Abertura">
 <div class="arte" data-arte="abertura" aria-hidden="true"></div>
 <div class="abertura__centro">

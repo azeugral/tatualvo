@@ -1,6 +1,6 @@
 # Alvo · @tatualvo
 
-Prévia do site do tatuador Alvaro "Alvo" (Curitiba, PR). HTML, CSS e JS puros. Feito por [L R G Z](https://lrgz.com.br).
+Site (https://tatualvo.com.br) do tatuador Alvaro "Alvo" (Curitiba, PR). HTML, CSS e JS puros. Feito por [L R G Z](https://lrgz.com.br).
 
 ## Onde mexer
 
@@ -21,6 +21,10 @@ Prévia do site do tatuador Alvaro "Alvo" (Curitiba, PR). HTML, CSS e JS puros. 
 - O que dá para editar está marcado no HTML: `data-ed-secao`, `data-ed`, `data-ed-lista`.
 - A configuração (e-mails liberados, páginas) fica no KV do Hub, em `ed:site:tatualvo`.
 - Fotos novas vão para `assets/img/ed/`. A foto ampliada é o `data-full` da miniatura.
+
+## No ar
+
+Cloudflare Pages, projeto `tatualvo`: cada push na `main` publica sozinho. O `www` redireciona para a raiz por regra na Cloudflare. A tag `google-site-verification` da home não pode sair (Search Console, daniel.largueza). O endereço antigo no github.io só redireciona (branch `gh-pages`).
 
 ## CONFIRMAR
 

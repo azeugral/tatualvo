@@ -286,3 +286,11 @@ p,figcaption{text-wrap:pretty}.final p,.consulta__t p,.etapa>p{text-wrap:balance
 
 @media (max-width:520px){.acoes{flex-direction:column;align-items:center}.acoes .botao{width:min(100%,300px)}.rodape ul{flex-direction:column;align-items:center;gap:10px}}
 @media (max-width:359px){.faixa b{font-size:.92rem}.faixa .cel{padding-left:10px}.faixa .cel:nth-child(2){padding-right:8px}}
+
+/* painel do cliente: titulo com negrito fica em ouro; prints em lista com o preco no meio; ultima linha centralizada */
+.consulta h2 b{font-weight:400;color:var(--ouro)}
+.prints__lista{display:contents}.prints .preco{order:1}.prints__lista>figure:nth-child(n+2){order:2}
+@media (max-width:860px){.prints__lista>figure:nth-child(n+2){order:0}}
+.impar{grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.impar>*,.impar>.prints__lista>*{grid-column-end:span 2}.impar>.obra--larga{grid-column:span 4}
+@media (max-width:860px){.impar>.preco{grid-column:1/-1}}

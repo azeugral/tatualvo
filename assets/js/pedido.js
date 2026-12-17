@@ -1,17 +1,20 @@
 (function () {
   "use strict";
   var ZAP = "5541997971226";
-  var REF = { iansa: "Iansã em blackwork", flor: "Dama de elmo e flor vermelha", texugo: "Texugo neotradicional", braco: "Fechamento de braço em fluido", rosas: "Dama com coroa de rosas", rainha: "Rainha ruiva de armadura", lanterna: "Coração na lanterna", reptil: "Criatura de escamas", roxa: "Dama de cigarro e pele roxa", faca: "Dama com adaga gravada", capuz: "Figura encapuzada de armadura" };
   var f = document.getElementById("form"), et = [].slice.call(f.querySelectorAll(".etapa")), pa = [].slice.call(document.querySelectorAll(".passos li"));
   var volta = f.querySelector("[data-volta]"), vai = f.querySelector("[type=submit]"), bar = f.querySelector(".prog i"), rev = f.querySelector(".rev"), at = 0;
-  var ref = new URLSearchParams(location.search).get("ref"), cx = f.querySelector("[data-refe]");
-  if (!Object.prototype.hasOwnProperty.call(REF, ref || "")) ref = null;
-  if (ref) { cx.hidden = false; cx.querySelector("img").src = "/assets/obras/" + ref + "-p.webp"; cx.querySelector("span").textContent = "Na pegada de: " + REF[ref]; }
+  var q = new URLSearchParams(location.search), ref = (q.get("ref") || "").trim().slice(0, 120), foto = q.get("foto") || "", cx = f.querySelector("[data-refe]");
+  // a referencia vem do site: so vale com uma foto da propria pasta de imagens
+  if (!ref || !/^assets\/(obras|img\/ed)\/[\w-]+\.(webp|jpg)$/.test(foto)) ref = null;
+  if (ref) { cx.hidden = false; cx.querySelector("img").src = "/" + foto; cx.querySelector("span").textContent = "Na pegada de: " + ref; }
+  // textos editaveis: o valor da opcao e o nome do passo acompanham o que esta escrito
+  f.querySelectorAll(".ficha").forEach(function (l) { l.querySelector("input").value = l.querySelector("span").textContent.trim(); });
+  et.forEach(function (e, i) { pa[i].querySelector("button").textContent = e.querySelector("h2").textContent; });
   cx.querySelector("button").onclick = function () { ref = null; cx.hidden = true; };
 
   function dados() {
     var d = new FormData(f), o = [];
-    if (ref) o.push(["Referência", REF[ref]]);
+    if (ref) o.push(["Referência", ref]);
     ["Estilo", "Tema", "Ideia", "Local", "Tamanho", "Tatuagem por perto", "Nome", "Disponibilidade"].forEach(function (k) { var v = (d.get(k) || "").trim(); if (v) o.push([k, v]); });
     return o;
   }

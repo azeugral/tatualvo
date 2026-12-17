@@ -19,7 +19,7 @@ with sync_playwright() as p:
     g.add_style_tag(content='.topo{display:none!important}')
     for s in('trabalhos','artista','processo','consultoria','prints'): g.locator('#'+s).screenshot(path=f'{o}/m-{s}.png')
     g.locator('.final').screenshot(path=o+'/m-final.png');g.locator('.rodape').screenshot(path=o+'/m-rodape.png')
-    g.locator('[data-obra=flor]').click();g.wait_for_timeout(900);g.screenshot(path=o+'/m-luz.png')
+    g.locator('[data-obra]:has(img[src*="flor-p"])').click();g.wait_for_timeout(900);g.screenshot(path=o+'/m-luz.png')
     g.locator('[data-quero]').click();g.wait_for_timeout(1800);g.screenshot(path=o+'/m-pedido.png')
     # fluxo do pedido
     g.evaluate("window.open=(u)=>{window.__u=u}")

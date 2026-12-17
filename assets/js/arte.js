@@ -24,7 +24,7 @@
   };
   var cache = {};
   function figura(k, n) {
-    return cache[k] || (cache[k] = fetch("assets/arte/" + k + ".svg?v=3").then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
+    return cache[k] || (cache[k] = fetch("/assets/arte/" + k + ".svg?v=3").then(function (r) { if (!r.ok) throw r.status; return r.text(); }).then(function (t) {
       return (t.match(/ d="[^"]+"/g) || []).map(function (d) { return new Path2D(d.slice(4, -1)); });
     }).catch(function (e) { delete cache[k]; if ((n || 0) > 2) throw e; return new Promise(function (ok) { setTimeout(ok, 400); }).then(function () { return figura(k, (n || 0) + 1); }); }));
   }

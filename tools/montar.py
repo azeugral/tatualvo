@@ -1,14 +1,14 @@
 """Gera index.html e pedido.html (a marca SVG entra embutida)."""
 import os,re
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');V='3'
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');V='4'
 M=open(R+'/assets/img/marca.svg').read().replace('role="img" aria-label="ALVO Tattoo"','aria-hidden="true"')
 mi=re.sub(r'^<svg[^>]*>|</svg>$','',M);vb=re.search(r'viewBox="([^"]+)"',M)[1]
 # placa da capsula: fundo com a marca vazada; o ouro corre por baixo, sem redesenhar nada
 vx,vy,vw,vh=map(int,vb.split());fol=120
 PL=f'<span class="folha"><i class="folha__jan"><i class="folha__ouro"></i><i class="folha__brilho"></i></i><svg viewBox="{vx-fol} {vy-fol} {vw+2*fol} {vh+2*fol}" aria-hidden="true"><mask id="vazado" maskUnits="userSpaceOnUse" x="{vx-fol}" y="{vy-fol}" width="{vw+2*fol}" height="{vh+2*fol}"><rect x="{vx-fol}" y="{vy-fol}" width="{vw+2*fol}" height="{vh+2*fol}" fill="#fff"/><g fill="#000">{mi}</g></mask><rect x="{vx-fol}" y="{vy-fol}" width="{vw+2*fol}" height="{vh+2*fol}" fill="#001005" mask="url(#vazado)"/></svg></span>'
-URL='https://azeugral.github.io/tatualvo/'
+URL='https://tatualvo.com.br/'
 WA='https://wa.me/5541997971226'
-def cab(t,d,corpo=''):
+def cab(t,d,corpo='',cam='',indexa=True,extra=''):
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -16,9 +16,10 @@ def cab(t,d,corpo=''):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{d}">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="{'index,follow,max-image-preview:large' if indexa else 'noindex'}">{f"""
+<link rel="canonical" href="{URL}{cam}">""" if indexa else ''}
 <meta name="theme-color" content="#001005">
-<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{URL}">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{URL}{cam}">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
 <meta property="og:image" content="{URL}assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,8 +28,9 @@ def cab(t,d,corpo=''):
 <link rel="preload" href="assets/arte/santa.svg?v=3" as="fetch" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={V}">
 <script>document.documentElement.classList.add("js");</script>
-</head>
+{extra}</head>
 <body{corpo}>
+<!--email_off-->
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 '''
 def topo(b,rol):
@@ -52,7 +54,9 @@ def obra(n,a):
     return f'<button class="obra moldura{" obra--larga" if L else ""}" type="button" data-obra="{n}" data-revela aria-label="Ampliar: {a}"><img src="assets/obras/{n}-p.webp" alt="{a}" width="{1680 if L else 840}" height="{1120 if L else 1050}" fetchpriority="low" decoding="async"></button>'
 def par(n,t,d,a,b):
     return f'''<figure class="par" data-revela><div class="par__f"><div class="moldura"><img src="assets/obras/p-{n}.webp" alt="{a}" width="900" height="1125" decoding="async"></div><div class="moldura"><img src="assets/obras/s-{n}.webp" alt="{b}" width="900" height="1125" decoding="async"></div></div><figcaption><b>{t}</b>{d}</figcaption></figure>'''
-idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem neotradicional e blackwork em Curitiba. Projetos exclusivos, com consultoria artística gratuita antes do sinal.')+topo('',1)+f'''<main id="conteudo">
+import json
+LD='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"TattooParlor","name":"Alvo Tattoo","alternateName":"Tatualvo","url":URL,"image":URL+"assets/img/og.jpg","logo":URL+"assets/img/favicon-192.png","telephone":"+55 41 99797-1226","email":"tatualvo@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Curitiba","addressRegion":"PR","addressCountry":"BR"},"founder":{"@type":"Person","name":"Alvaro"},"sameAs":["https://www.instagram.com/tatualvo/"]},ensure_ascii=False)+'</script>\n'
+idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem neotradicional e blackwork em Curitiba. Projetos exclusivos, com consultoria artística gratuita antes do sinal.',extra=LD)+topo('',1)+f'''<main id="conteudo">
 <section class="abertura" aria-label="Abertura">
 <div class="arte" data-arte="abertura" aria-hidden="true"></div>
 <div class="abertura__centro">
@@ -110,13 +114,17 @@ idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem 
 </main>
 {ROD}<dialog class="luz" data-luz aria-label="Trabalho ampliado"><div class="moldura"><img alt=""></div><div class="luz__b"><button class="botao botao--linha" type="button" data-ant aria-label="Anterior">←</button><a class="botao" href="pedido.html" data-quero>Quero nessa pegada</a><button class="botao botao--linha" type="button" data-prox aria-label="Próxima">→</button></div><button class="botao botao--linha luz__x" type="button" data-x>Fechar</button></dialog>
 <script src="assets/js/arte.js?v={V}"></script><script src="assets/js/site.js?v={V}"></script>
+<!--/email_off-->
 </body></html>
 '''
 # no celular a grade de prints fica: print | print / preco
 idx=idx.replace('<div class="preco" data-revela>','<div class="preco" data-revela style="order:var(--o,0)">')
-open(R+'/index.html','w',encoding='utf-8').write(idx)
+def abs_(h):
+    h=re.sub(r'(href|src)="assets/',r'\1="/assets/',h);h=h.replace('href="pedido.html','href="/pedido').replace('href="./#','href="/#').replace('href="./"','href="/"')
+    return h
+open(R+'/index.html','w',encoding='utf-8').write(abs_(idx))
 def fich(nome,ops): return '<div class="fichas">'+''.join(f'<label class="ficha"><input type="radio" name="{nome}" value="{o}"><span>{o}</span></label>' for o in ops)+'</div>'
-ped=cab('Pedir consultoria · Alvo','Conte a sua ideia e receba uma consultoria artística gratuita com o Alvo, tatuador neotradicional em Curitiba.',' class="interna"')+topo('./',0)+f'''<main class="pedido" id="conteudo">
+ped=cab('Pedir consultoria · Alvo','Conte a sua ideia e receba uma consultoria artística gratuita com o Alvo, tatuador neotradicional em Curitiba.',' class="interna"','pedido')+topo('./',0)+f'''<main class="pedido" id="conteudo">
 <aside class="lado"><div class="lado__in">
 <div class="arte" data-arte="pedido" data-calma aria-hidden="true"></div>
 <h1>Conte a sua ideia</h1>
@@ -143,7 +151,20 @@ ped=cab('Pedir consultoria · Alvo','Conte a sua ideia e receba uma consultoria 
 <div class="nav-form"><button class="botao botao--linha" type="button" data-volta hidden>Voltar</button><button class="botao" type="submit">Continuar</button></div>
 </form></main>
 <script src="assets/js/arte.js?v={V}"></script><script src="assets/js/site.js?v={V}"></script><script src="assets/js/pedido.js?v={V}"></script>
+<!--/email_off-->
 </body></html>
 '''
-open(R+'/pedido.html','w',encoding='utf-8').write(ped)
+open(R+'/pedido.html','w',encoding='utf-8').write(abs_(ped))
+p404=cab('Página não encontrada · Alvo','Esta página não existe.',' class="interna"',indexa=False)+topo('./',0)+f'''<main id="conteudo"><section class="final" aria-label="Página não encontrada">
+<div class="arte" data-arte="final" data-calma aria-hidden="true"></div>
+<div class="final__b"><h1 style="font-size:clamp(2.6rem,6vw,5rem)">Errou o alvo</h1><p>Esta página não existe ou mudou de lugar.</p><div class="acoes"><a class="botao" href="./">Voltar ao início</a></div></div>
+</section></main>
+{ROD}<script src="assets/js/arte.js?v={V}"></script><script src="assets/js/site.js?v={V}"></script>
+<!--/email_off-->
+</body></html>
+'''
+open(R+'/404.html','w',encoding='utf-8').write(abs_(p404))
+open(R+'/robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
+open(R+'/sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}</loc></url><url><loc>{URL}pedido</loc></url></urlset>\n')
+open(R+'/_headers','w').write('/assets/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n')
 open(R+'/.nojekyll','w').close()

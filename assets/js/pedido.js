@@ -6,7 +6,7 @@
   var volta = f.querySelector("[data-volta]"), vai = f.querySelector("[type=submit]"), bar = f.querySelector(".prog i"), rev = f.querySelector(".rev"), at = 0;
   var ref = new URLSearchParams(location.search).get("ref"), cx = f.querySelector("[data-refe]");
   if (!Object.prototype.hasOwnProperty.call(REF, ref || "")) ref = null;
-  if (ref) { cx.hidden = false; cx.querySelector("img").src = "assets/obras/" + ref + "-p.webp"; cx.querySelector("span").textContent = "Na pegada de: " + REF[ref]; }
+  if (ref) { cx.hidden = false; cx.querySelector("img").src = "/assets/obras/" + ref + "-p.webp"; cx.querySelector("span").textContent = "Na pegada de: " + REF[ref]; }
   cx.querySelector("button").onclick = function () { ref = null; cx.hidden = true; };
 
   function dados() {

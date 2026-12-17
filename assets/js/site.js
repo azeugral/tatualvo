@@ -14,8 +14,8 @@
   var obras = [].slice.call(document.querySelectorAll("[data-obra]")), img = luz.querySelector("img"), q = luz.querySelector("[data-quero]"), at = 0;
   function ver(i) {
     at = (i + obras.length) % obras.length; var o = obras[at];
-    img.src = "assets/obras/" + o.dataset.obra + ".webp"; img.alt = o.querySelector("img").alt;
-    q.href = "pedido.html?ref=" + o.dataset.obra;
+    img.src = "/assets/obras/" + o.dataset.obra + ".webp"; img.alt = o.querySelector("img").alt;
+    q.href = "/pedido?ref=" + o.dataset.obra;
   }
   obras.forEach(function (o, i) { o.addEventListener("click", function () { ver(i); luz.showModal(); }); });
   luz.querySelector("[data-ant]").onclick = function () { ver(at - 1); };

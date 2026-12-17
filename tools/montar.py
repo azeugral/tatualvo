@@ -90,13 +90,13 @@ idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem 
 
 <section class="secao papel" id="processo" data-ed-secao="Do papel à pele"><div class="wrap">
 <div class="cabeca" data-revela><h2 data-ed="Título">Do papel à pele</h2><p data-ed="Texto">Prefiro começar o projeto no papel, para ter uma noção melhor dos detalhes.</p></div>
-<div class="pares" data-ed-lista="Desenho e tatuagem">{par('iansa','Iansã','Do decalque ao blackwork','Decalque da Iansã em linha azul','Tatuagem da Iansã em blackwork')}{par('braco','Fluido','Riscado à mão no próprio braço','Traços roxos riscados no braço','Braço fechado com formas fluidas em preto')}{par('cachimbo','Preto-velho','Do grafite à perna','Desenho a lápis de cachimbo com terço','Tatuagem de cachimbo com terço na perna')}</div>
+<div class="pares" data-ed-lista="Desenho e tatuagem">{par('iansa','Iansã','Do decalque ao blackwork','Decalque da Iansã em linha azul','Tatuagem da Iansã em blackwork')}{par('braco','Fluido','Riscado à mão no próprio braço','Traços roxos riscados no braço','Braço fechado com formas fluidas em preto')}{par('cachimbo','Preto-velho','Do sketch à perna','Desenho a lápis de cachimbo com terço','Tatuagem de cachimbo com terço na perna')}</div>
 </div></section>
 
 <section class="secao com-arte" id="consultoria" data-ed-secao="Consultoria"><div class="arte" data-arte="consultoria" data-calma aria-hidden="true"></div><div class="wrap consulta">
 <div class="consulta__t" data-revela><h2 data-ed="Título">Consultoria artística <b>gratuita</b></h2><p data-ed="Texto">Sabe aquela ideia que você não consegue tirar do papel? Eu te ajudo a trazer ela pra realidade, antes de você transferir qualquer centavo.</p></div>
 <ol class="linhas" data-ed-lista="Etapas">
-<li data-revela><h3 data-ed="Etapa">Conversa</h3><p data-ed="Texto da etapa">A gente se encontra, conversa, alinha os pontos da arte e eu explico o que pode deixar a sua tatuagem ainda melhor.</p></li>
+<li data-revela><h3 data-ed="Etapa">Conversa</h3><p data-ed="Texto da etapa">A gente conversa pessoalmente ou por chamada, alinha os pontos da arte e eu explico o que pode deixar a sua tatuagem ainda melhor.</p></li>
 <li data-revela><h3 data-ed="Etapa">Orçamento</h3><p data-ed="Texto da etapa">Com a primeira versão do projeto confirmada, eu faço o orçamento.</p></li>
 <li data-revela><h3 data-ed="Etapa">Sinal</h3><p data-ed="Texto da etapa">Com o sinal, o seu espaço no estúdio já fica reservado.</p></li>
 <li data-revela><h3 data-ed="Etapa">Atualizações</h3><p data-ed="Texto da etapa">Até o dia da sessão eu continuo trabalhando na arte e te mando atualizações, pra gente alterar o que precisar.</p></li>

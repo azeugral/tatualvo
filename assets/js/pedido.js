@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var ZAP = "5541997971226";
-  var REF = { iansa: "Iansã em blackwork", flor: "Dama de elmo e flor vermelha", texugo: "Texugo neotradicional", braco: "Fechamento de braço em fluido", rosas: "Dama com coroa de rosas", rainha: "Rainha ruiva de armadura", cachimbo: "Cachimbo de preto-velho", lanterna: "Coração na lanterna", manopla: "Manopla com rosa", reptil: "Criatura de escamas", santa: "Dama com lampião" };
+  var REF = { iansa: "Iansã em blackwork", flor: "Dama de elmo e flor vermelha", texugo: "Texugo neotradicional", braco: "Fechamento de braço em fluido", rosas: "Dama com coroa de rosas", rainha: "Rainha ruiva de armadura", lanterna: "Coração na lanterna", reptil: "Criatura de escamas", roxa: "Dama de cigarro e pele roxa", faca: "Dama com adaga gravada", capuz: "Figura encapuzada de armadura" };
   var f = document.getElementById("form"), et = [].slice.call(f.querySelectorAll(".etapa")), pa = [].slice.call(document.querySelectorAll(".passos li"));
   var volta = f.querySelector("[data-volta]"), vai = f.querySelector("[type=submit]"), bar = f.querySelector(".prog i"), rev = f.querySelector(".rev"), at = 0;
   var ref = new URLSearchParams(location.search).get("ref"), cx = f.querySelector("[data-refe]");

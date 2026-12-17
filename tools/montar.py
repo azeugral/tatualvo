@@ -1,8 +1,11 @@
 """Gera index.html e pedido.html (a marca SVG entra embutida)."""
 import os,re
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');V='2'
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');V='3'
 M=open(R+'/assets/img/marca.svg').read().replace('role="img" aria-label="ALVO Tattoo"','aria-hidden="true"')
-MA=open(R+'/tools/marca-hero.svg').read().replace('role="img" aria-label="ALVO Tattoo"','aria-hidden="true"')
+mi=re.sub(r'^<svg[^>]*>|</svg>$','',M);vb=re.search(r'viewBox="([^"]+)"',M)[1]
+# placa da capsula: fundo com a marca vazada; o ouro corre por baixo, sem redesenhar nada
+vx,vy,vw,vh=map(int,vb.split());fol=120
+PL=f'<span class="folha"><i class="folha__jan"><i class="folha__ouro"></i><i class="folha__brilho"></i></i><svg viewBox="{vx-fol} {vy-fol} {vw+2*fol} {vh+2*fol}" aria-hidden="true"><mask id="vazado" maskUnits="userSpaceOnUse" x="{vx-fol}" y="{vy-fol}" width="{vw+2*fol}" height="{vh+2*fol}"><rect x="{vx-fol}" y="{vy-fol}" width="{vw+2*fol}" height="{vh+2*fol}" fill="#fff"/><g fill="#000">{mi}</g></mask><rect x="{vx-fol}" y="{vy-fol}" width="{vw+2*fol}" height="{vh+2*fol}" fill="#001005" mask="url(#vazado)"/></svg></span>'
 URL='https://azeugral.github.io/tatualvo/'
 WA='https://wa.me/5541997971226'
 def cab(t,d,corpo=''):
@@ -21,6 +24,7 @@ def cab(t,d,corpo=''):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/abril-fatface.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/arte/santa.svg?v=3" as="fetch" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={V}">
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -42,17 +46,17 @@ ROD=f'''<footer class="rodape"><div class="wrap">
 <p class="base">Site por <a href="https://lrgz.com.br" target="_blank" rel="noopener">L R G Z</a></p>
 </div></footer>
 '''
-OB=[('iansa','Iansã em blackwork na coxa'),('flor','Dama de elmo e flor vermelha'),('texugo','Texugo neotradicional'),('braco','Fechamento de braço em fluido'),('rosas','Dama com coroa de rosas e fumaça'),('rainha','Rainha ruiva de armadura'),('cachimbo','Cachimbo de preto-velho com terço'),('lanterna','Coração na lanterna'),('manopla','Manopla segurando uma rosa'),('reptil','Criatura de escamas em blackwork'),('santa','Dama com lampião em linha')]
+OB=[('iansa','Iansã em blackwork na coxa'),('flor','Dama de elmo e flor vermelha'),('roxa','Dama de cigarro e pele roxa'),('braco','Fechamento de braço em fluido'),('rosas','Dama com coroa de rosas e fumaça'),('rainha','Rainha ruiva de armadura'),('reptil','Criatura de escamas em blackwork'),('lanterna','Coração na lanterna'),('faca','Dama com adaga gravada'),('capuz','Figura encapuzada de armadura'),('texugo','Texugo neotradicional')]
 def obra(n,a):
     L=n=='braco'
-    return f'<button class="obra moldura{" obra--larga" if L else ""}" type="button" data-obra="{n}" data-revela aria-label="Ampliar: {a}"><img src="assets/obras/{n}-p.webp" alt="{a}" width="{1520 if L else 760}" height="{1000 if L else 950}" decoding="async"></button>'
+    return f'<button class="obra moldura{" obra--larga" if L else ""}" type="button" data-obra="{n}" data-revela aria-label="Ampliar: {a}"><img src="assets/obras/{n}-p.webp" alt="{a}" width="{1680 if L else 840}" height="{1120 if L else 1050}" fetchpriority="low" decoding="async"></button>'
 def par(n,t,d,a,b):
     return f'''<figure class="par" data-revela><div class="par__f"><div class="moldura"><img src="assets/obras/p-{n}.webp" alt="{a}" width="900" height="1125" decoding="async"></div><div class="moldura"><img src="assets/obras/s-{n}.webp" alt="{b}" width="900" height="1125" decoding="async"></div></div><figcaption><b>{t}</b>{d}</figcaption></figure>'''
 idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem neotradicional e blackwork em Curitiba. Projetos exclusivos, com consultoria artística gratuita antes do sinal.')+topo('',1)+f'''<main id="conteudo">
 <section class="abertura" aria-label="Abertura">
-<canvas data-arte="abertura" aria-hidden="true"></canvas>
+<div class="arte" data-arte="abertura" aria-hidden="true"></div>
 <div class="abertura__centro">
-<h1 class="capsula" data-capsula><span class="so-leitor">Alvo, tatuador neotradicional em Curitiba</span>{MA}</h1>
+<h1 class="capsula" data-capsula><span class="so-leitor">Alvo, tatuador neotradicional em Curitiba</span>{PL}</h1>
 </div>
 <div class="faixa"><div class="wrap">
 <div class="cel"><p class="frase">Trazendo à tona seu maior desejo</p><span>Tatuador neotradicional em Curitiba</span></div>
@@ -67,7 +71,7 @@ idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem 
 <div class="acoes"><a class="botao" href="pedido.html">Quero o meu projeto</a><a class="botao botao--linha" href="https://www.instagram.com/tatualvo/" target="_blank" rel="noopener">@tatualvo</a></div>
 </div></section>
 
-<section class="secao artista com-arte" id="artista"><canvas data-arte="artista" data-calma aria-hidden="true"></canvas><div class="wrap artista__in">
+<section class="secao artista com-arte" id="artista"><div class="arte" data-arte="artista" data-calma aria-hidden="true"></div><div class="wrap artista__in">
 <div class="moldura" data-revela><img src="assets/img/alvaro.webp" alt="Alvaro, o Alvo, de óculos redondos sob luz verde" width="1080" height="1080" decoding="async"></div>
 <div class="artista__t" data-revela><h2>O cara por trás das armaduras</h2>
 <p>Salve, Alvaro aqui! Comecei a estudar tatuagem ainda adolescente, pratiquei ilustração e me formei em design gráfico.</p>
@@ -80,7 +84,7 @@ idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem 
 <div class="pares">{par('iansa','Iansã','Do decalque ao blackwork','Decalque da Iansã em linha azul','Tatuagem da Iansã em blackwork')}{par('braco','Fluido','Riscado à mão no próprio braço','Traços roxos riscados no braço','Braço fechado com formas fluidas em preto')}{par('cachimbo','Preto-velho','Do grafite à perna','Desenho a lápis de cachimbo com terço','Tatuagem de cachimbo com terço na perna')}</div>
 </div></section>
 
-<section class="secao com-arte" id="consultoria"><canvas data-arte="consultoria" data-calma aria-hidden="true"></canvas><div class="wrap consulta">
+<section class="secao com-arte" id="consultoria"><div class="arte" data-arte="consultoria" data-calma aria-hidden="true"></div><div class="wrap consulta">
 <div class="consulta__t" data-revela><h2>Consultoria artística <span class="ouro">gratuita</span></h2><p>Sabe aquela ideia que você não consegue tirar do papel? Eu te ajudo a trazer ela pra realidade, antes de você transferir qualquer centavo.</p></div>
 <ol class="linhas">
 <li data-revela><h3>Conversa</h3><p>A gente se encontra, conversa, alinha os pontos da arte e eu explico o que pode deixar a sua tatuagem ainda melhor.</p></li>
@@ -93,13 +97,13 @@ idx=cab('Alvo · Tatuador neotradicional em Curitiba','Alvaro, o Alvo: tatuagem 
 <section class="secao" id="prints"><div class="wrap">
 <div class="cabeca" data-revela><h2>Prints disponíveis</h2><p>As artes do Alvo para a parede, em 25 × 20 cm.</p></div>
 <div class="prints">
-<figure class="moldura" data-revela><img src="assets/obras/print-descanso.webp" alt="Print Merecido Descanso: cavaleira de armadura entre corujas e moldura dourada" width="1080" height="1432" decoding="async"><figcaption><b>Merecido Descanso</b>Finalista do concurso de Halloween Gralharia</figcaption></figure>
+<figure class="moldura" data-revela><img src="assets/obras/print-descanso.webp" alt="Print Merecido Descanso: cavaleira de armadura entre corujas e moldura dourada" width="1200" height="1500" decoding="async"><figcaption><b>Merecido Descanso</b>Finalista do concurso de Halloween Gralharia</figcaption></figure>
 <div class="preco" data-revela><div class="preco__n">R$ 60</div><p>cada print, ou os dois por R$ 100</p><a class="botao" target="_blank" rel="noopener" href="{WA}?text=Ol%C3%A1%2C%20Alvo!%20Vi%20os%20prints%20no%20site%20e%20quero%20comprar.">Quero um print</a></div>
-<figure class="moldura" data-revela><img src="assets/obras/print-fool.webp" alt="Print The Fool: guerreira de cabelo prateado, armadura preta e rosas" width="1080" height="1433" decoding="async"><figcaption><b>The Fool</b>Carta zero do tarô, de armadura preta</figcaption></figure>
+<figure class="moldura" data-revela><img src="assets/obras/print-fool.webp" alt="Print The Fool: guerreira de cabelo prateado, armadura preta e rosas" width="1200" height="1500" decoding="async"><figcaption><b>The Fool</b>Carta zero do tarô, de armadura preta</figcaption></figure>
 </div></div></section>
 
 <section class="final" aria-label="Pedir consultoria">
-<canvas data-arte="final" data-calma aria-hidden="true"></canvas>
+<div class="arte" data-arte="final" data-calma aria-hidden="true"></div>
 <div class="final__b"><h2>Nenhuma arte fica igual</h2><p>Sempre vai ter o seu toque, a sua energia e o meu molho, é claro.</p>
 <div class="acoes"><a class="botao" href="pedido.html">Pedir consultoria gratuita</a></div></div>
 </section>
@@ -114,7 +118,7 @@ open(R+'/index.html','w',encoding='utf-8').write(idx)
 def fich(nome,ops): return '<div class="fichas">'+''.join(f'<label class="ficha"><input type="radio" name="{nome}" value="{o}"><span>{o}</span></label>' for o in ops)+'</div>'
 ped=cab('Pedir consultoria · Alvo','Conte a sua ideia e receba uma consultoria artística gratuita com o Alvo, tatuador neotradicional em Curitiba.',' class="interna"')+topo('./',0)+f'''<main class="pedido" id="conteudo">
 <aside class="lado"><div class="lado__in">
-<canvas data-arte="pedido" data-calma aria-hidden="true"></canvas>
+<div class="arte" data-arte="pedido" data-calma aria-hidden="true"></div>
 <h1>Conte a sua ideia</h1>
 <ol class="passos"><li><button type="button">A ideia</button></li><li><button type="button">O corpo</button></li><li><button type="button">Você</button></li><li><button type="button">Revisar e enviar</button></li></ol>
 </div></aside>

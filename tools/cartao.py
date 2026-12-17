@@ -29,7 +29,7 @@ for k,xs in fig.items():
     print(k,[round(v*K) for v in (r.x0,r.y0,r.width,r.height)],os.path.getsize(f'{R}/assets/arte/{k}.svg')//1024,'KB')
 # marca: desenho + "Tattoo" em curvas
 K=100
-marca=[''.join(subs(x)) for x in A];tracos=[s for x in A for s in subs(x)]
+marca=[''.join(subs(x)) for x in A]
 svg=d[0].get_svg_image(text_as_path=True)
 gl=dict(re.findall(r'<path id="(font_[^"]+)" d="([^"]+)"',svg))
 tat=''
@@ -40,8 +40,7 @@ r=caixa(A);vb=f'{n(r.x0)} {n(r.y0)} {n(r.width)} {n(r.height)}'
 corpo='<g class="m-cheio">'+''.join(f'<path d="{s}"/>' for s in marca)+'</g><g class="m-tattoo">'+tat+'</g>'
 cab=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" role="img" aria-label="ALVO Tattoo" fill="currentColor">'
 open(R+'/assets/img/marca.svg','w').write(cab+corpo+'</svg>')
-open(R+'/tools/marca-hero.svg','w').write(cab+corpo+'<g class="m-traco" fill="none" stroke="currentColor">'+''.join(f'<path pathLength="1" d="{s}"/>' for s in tracos)+'</g></svg>')
 e=min(A,key=lambda x:x['rect'].width);q=e['rect'];t=max(q.width,q.height)*1.35;cx,cy=(q.x0+q.x1)/2,(q.y0+q.y1)/2
 bx=f'{n(cx-t/2)} {n(cy-t/2)} {n(t)} {n(t)}'
 open(R+'/assets/img/favicon.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{bx}"><rect x="{n(cx-t/2)}" y="{n(cy-t/2)}" width="{n(t)}" height="{n(t)}" fill="#001005"/><path fill="#f3d768" d="{"".join(subs(e))}"/></svg>')
-print(vb,len(tracos))
+print(vb)

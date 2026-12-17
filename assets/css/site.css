@@ -64,23 +64,42 @@ p{margin:0 0 1em}
 
 /* abertura */
 .abertura{position:relative;height:100svh;min-height:540px;display:grid;grid-template-rows:minmax(0,1fr) auto;isolation:isolate;overflow:hidden;background:var(--bg)}
-[data-arte]{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .5s var(--c)}
-[data-arte].pronto{opacity:1}
+/* arte viva: chapa opaca com as linhas vazadas e luzes deslizando por baixo. So transform e opacity: nada e redesenhado */
+.arte{position:absolute;inset:0;z-index:-1;overflow:hidden;contain:strict;background:var(--bg);pointer-events:none}
+.arte canvas{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+.arte i{position:absolute;left:var(--x);top:var(--y);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);will-change:transform,opacity}
+.arte__base{--d:400px;background:radial-gradient(closest-side,#00411a 0 72%,#37a85a 86%,rgba(55,168,90,0));transform:scale(0)}
+.calma .arte__base{background:radial-gradient(closest-side,#002e11 0 72%,#12602e 86%,rgba(18,96,46,0))}
+.viva .arte__base{animation:abre 1.5s cubic-bezier(.3,.1,.25,1) forwards}
+@keyframes abre{to{transform:scale(var(--k))}}
+.arte__luz{background:radial-gradient(closest-side,rgba(16,150,66,.95),rgba(16,150,66,.5) 45%,rgba(16,150,66,0));opacity:0}
+.calma .arte__luz{background:radial-gradient(closest-side,rgba(10,100,44,.8),rgba(10,100,44,.35) 45%,rgba(10,100,44,0))}
+.viva .arte__luz{opacity:1;transition:opacity 1.2s .7s;animation:vaga 17s ease-in-out infinite alternate}
+.viva .arte__luz+.arte__luz{animation:vaga2 23s ease-in-out infinite alternate}
+@keyframes vaga{0%{transform:translate3d(-62%,-30%,0)}50%{transform:translate3d(10%,34%,0) scale(1.15)}100%{transform:translate3d(64%,-24%,0)}}
+@keyframes vaga2{0%{transform:translate3d(58%,42%,0) scale(1.1)}50%{transform:translate3d(-14%,-38%,0)}100%{transform:translate3d(-60%,30%,0) scale(1.1)}}
+.arte__chama{background:radial-gradient(closest-side,#f3d768,rgba(243,215,104,.82) 32%,rgba(243,215,104,.3) 66%,rgba(243,215,104,0));opacity:0}
+.arte__halo{background:radial-gradient(closest-side,rgba(243,205,90,.17),rgba(243,205,90,.07) 48%,rgba(243,205,90,0));opacity:0}
+.viva .arte__chama,.viva .arte__halo{animation:acende .7s .15s ease-out both,chama 4.6s .9s ease-in-out infinite}
+@keyframes acende{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes chama{0%,100%{opacity:1;transform:none}18%{opacity:.84}31%{opacity:.97;transform:scale(1.03)}52%{opacity:.8;transform:scale(.98)}74%{opacity:.95}86%{opacity:.86}}
+.arte .arte__mao{left:0;top:0;opacity:0;transition:opacity .6s;background:radial-gradient(closest-side,rgba(60,190,100,.95),rgba(30,150,72,.4) 50%,rgba(30,150,72,0))}
+.parada i{animation-play-state:paused!important}
 .com-arte{position:relative;isolation:isolate;overflow:clip;border-block:1px solid var(--linha)}.secao.com-arte{background:var(--bg)}
 .abertura__centro{display:grid;place-items:center;align-content:center;padding:var(--topo) var(--g) 0;min-height:0}
 /* a capsula da frente do cartao, nas mesmas proporcoes */
-.capsula{width:min(56vw,1080px,calc((100svh - 250px)*1.55));aspect-ratio:1503/766;display:grid;place-items:center;border-radius:999px;background:var(--bg);border:clamp(2px,.3vw,5px) solid #0a4a22;color:var(--ouro);line-height:0}
-.capsula svg{width:73%;height:auto;overflow:visible;margin-top:-.6%}
-.m-traco path{stroke-width:26;stroke-dasharray:1;stroke-dashoffset:1;animation:linha 1.2s .1s var(--c) forwards,some .4s 1.25s forwards}
-.m-cheio,.m-tattoo{opacity:1}
-.capsula .m-cheio{opacity:0;animation:tinta .6s .85s var(--c) forwards}
-.capsula .m-tattoo{opacity:0;animation:tinta .6s 1.05s var(--c) forwards}
-@keyframes linha{to{stroke-dashoffset:0}}
-@keyframes some{to{opacity:0}}
-@keyframes tinta{to{opacity:1}}
+.capsula{width:min(56vw,1080px,calc((100svh - 250px)*1.55));aspect-ratio:1503/766;display:grid;place-items:center;border-radius:999px;background:var(--bg);color:var(--ouro);line-height:0;position:relative}
+.capsula::after{content:"";position:absolute;inset:0;border:clamp(2px,.3vw,5px) solid #0a4a22;border-radius:inherit}
+.folha{position:relative;display:block;width:73%;margin-top:-.6%;overflow:hidden;contain:paint}
+.folha svg{position:relative;width:100%;height:auto;will-change:transform}
+.folha__jan{position:absolute;inset:.55%;overflow:hidden}
+.folha__ouro{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--ouro) 78%,rgba(243,215,104,0));width:130%;transform:translate3d(-101%,0,0);animation:doura 1.05s .12s cubic-bezier(.45,.05,.25,1) forwards;will-change:transform}
+@keyframes doura{to{transform:none}}
+.folha__brilho{position:absolute;inset:0 auto 0 0;width:34%;background:linear-gradient(100deg,rgba(255,255,255,0) 10%,rgba(255,252,232,.9) 50%,rgba(255,255,255,0) 90%);transform:translate3d(-110%,0,0);animation:brilho 7.5s 1.5s cubic-bezier(.4,0,.3,1) infinite;will-change:transform}
+@keyframes brilho{0%{transform:translate3d(-110%,0,0)}30%,100%{transform:translate3d(330%,0,0)}}
 .faixa{background:var(--bg);border-top:1px solid var(--ouro)}
 .faixa .wrap{display:grid;grid-template-columns:1.25fr 1fr 1fr}
-.faixa .cel{padding:18px 20px 20px;border-left:1px solid var(--linha);text-decoration:none;display:grid;align-content:center;gap:3px}
+.faixa .cel{padding:18px 20px 20px;border-left:1px solid var(--linha);text-decoration:none;display:grid;align-content:start;gap:3px}
 .faixa .cel:first-child{border:0;padding-left:0}
 .faixa .frase{text-wrap:balance;font:400 clamp(1.2rem,1.62vw,1.5rem)/1.2 var(--ft);color:var(--osso);margin:0}
 .faixa b{font-weight:600;color:var(--ouro)}
@@ -153,7 +172,7 @@ a:hover>.sub,a:hover .sub{background-size:100% 1px}
 
 /* prints */
 .prints{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,40px);align-items:center}
-.prints .moldura img{aspect-ratio:3/4}
+.prints .moldura img{aspect-ratio:4/5}
 .prints figcaption{padding:12px 4px 4px;text-align:center;line-height:1.4;font-size:.95rem}
 .prints figcaption b{display:block;font:400 1.45rem/1.2 var(--ft);color:var(--osso)}
 .prints .moldura::after{display:none}
@@ -173,7 +192,7 @@ a:hover>.sub,a:hover .sub{background-size:100% 1px}
 .rodape{background:#000b03;border-top:1px solid var(--linha);padding:56px 0 26px;text-align:center}
 .rodape .marca{display:inline-block}.rodape .marca svg{height:96px}
 .rodape ul{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px}
-.rodape a{text-decoration:none;color:var(--osso)}.rodape a:hover{color:var(--ouro)}
+.rodape a{text-decoration:none;color:var(--osso)}.rodape .marca{color:var(--ouro)}.rodape a:hover{color:var(--ouro)}
 .rodape .base{margin:38px 0 0;padding-top:18px;border-top:1px solid var(--linha);font-size:.9rem;color:var(--fraco)}
 
 /* lightbox */
@@ -193,7 +212,7 @@ a:hover>.sub,a:hover .sub{background-size:100% 1px}
 .lado__in{position:sticky;top:var(--topo);height:calc(100svh - var(--topo));overflow:hidden;isolation:isolate;padding:clamp(28px,3.4vw,52px) var(--g);display:flex;flex-direction:column;justify-content:space-between;gap:32px;background:var(--bg)}
 .lado h1{font-size:clamp(2.5rem,4.2vw,4rem)}
 .passos{list-style:none;margin:0;padding:0;border-top:1px solid var(--ouro);width:100%}
-.passos li{border-bottom:1px solid var(--linha);color:var(--fraco);background:rgba(0,16,5,.82)}
+.passos li{border-bottom:1px solid var(--linha);color:var(--txt);background:rgba(0,16,5,.82)}
 .passos button{all:unset;box-sizing:border-box;display:block;width:100%;padding:12px 10px;cursor:pointer;font-weight:500;transition:color var(--t) var(--c)}
 .passos button:disabled{cursor:default}.passos button:focus-visible{outline:2px solid var(--ouro)}
 .passos [aria-current]{color:var(--ouro)}.passos .feito{color:var(--osso)}
@@ -239,7 +258,7 @@ a:hover>.sub,a:hover .sub{background-size:100% 1px}
 @media (max-width:420px){.rev div{grid-template-columns:1fr}}
 
 @media (prefers-reduced-motion:no-preference){.js [data-revela]{opacity:0;transform:translateY(18px);transition:opacity .8s var(--c),transform .8s var(--c)}.js [data-revela].visto{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.capsula g{animation:none!important;opacity:1!important}.capsula .m-traco{display:none}}
+@media (prefers-reduced-motion:reduce){.folha__ouro{animation:none;transform:none}.folha__brilho{display:none}.viva .arte__base{animation:none;transform:scale(var(--k))}.viva .arte__luz,.viva .arte__luz+.arte__luz,.viva .arte__chama,.viva .arte__halo{animation:none;opacity:1}}
 /* fundo vivo LRGZ: textura de tinta que deriva devagar + luz de cor + grão animado.
    Definir no :root  --fv-a (rgb da cor forte) e --fv-b (rgb de uma luz fria/neutra).
    Seções sem fundo opaco (usar rgba baixo) para a textura aparecer por baixo. */
@@ -256,10 +275,14 @@ body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
   animation:fv-grao .8s steps(1) infinite;will-change:transform}
 @keyframes fv-deriva{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3%,2%,0) scale(1.05)}100%{transform:translate3d(3%,-2%,0) scale(1.08)}}
 @keyframes fv-grao{0%{transform:translate(0,0)}16%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-2%,6%)}66%{transform:translate(5%,1%)}83%{transform:translate(-5%,-3%)}}
-@media (max-width:900px){body::after{opacity:.06}}
+/* no toque a textura e o grao ficam parados: rolagem sem peso */
+@media (pointer:coarse),(max-width:900px){body::before{inset:0;animation:none;will-change:auto}body::after{inset:0;animation:none;opacity:.06;will-change:auto}}
 @media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 @media (max-width:900px){html:has(.interna){scroll-padding-bottom:110px}.ficha,.campo textarea,.campo input{scroll-margin-bottom:110px}}
 p,figcaption{text-wrap:pretty}.final p,.consulta__t p,.etapa>p{text-wrap:balance}
 .linhas li{grid-template-columns:11.5em 1fr}
 @media (max-width:860px){.prints{align-items:stretch}}
 @media (max-width:520px){.linhas li{grid-template-columns:1fr}}
+
+@media (max-width:520px){.acoes{flex-direction:column;align-items:center}.acoes .botao{width:min(100%,300px)}.rodape ul{flex-direction:column;align-items:center;gap:10px}}
+@media (max-width:359px){.faixa b{font-size:.92rem}.faixa .cel{padding-left:10px}.faixa .cel:nth-child(2){padding-right:8px}}

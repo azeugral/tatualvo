@@ -10,12 +10,11 @@ with sync_playwright() as p:
             g.goto(U+pg);g.wait_for_timeout(600)
             r=g.evaluate("""()=>{const W=innerWidth,H=innerHeight,f=[];if(document.documentElement.scrollWidth>W)f.push('OVERFLOW '+document.documentElement.scrollWidth);
               document.querySelectorAll('h1,h2,h3,p,a,button,img,span').forEach(e=>{if(e.closest('dialog,.so-leitor,.pular,.menu'))return;const r=e.getBoundingClientRect();if(r.width&&(r.left<-1||r.right>W+1))f.push('fora '+e.tagName+' '+(e.textContent||e.alt).slice(0,25))});
-              const x=document.querySelector('.faixa');if(x){const s=document.querySelector('.abertura h1 svg').getBoundingClientRect(),t=document.querySelector('.abertura__oficio').getBoundingClientRect(),F=x.getBoundingClientRect();if(F.bottom>H+1)f.push('faixa abaixo '+F.bottom);if(t.bottom>F.top)f.push('texto sobre faixa');if(s.top<0)f.push('marca cortada');f.push('marca '+Math.round(s.width)+'x'+Math.round(s.height)+' topo '+Math.round(s.top))}return f}""")
+              const x=document.querySelector('.faixa');if(x){const s=document.querySelector('.capsula').getBoundingClientRect(),F=x.getBoundingClientRect();if(F.bottom>H+1)f.push('faixa abaixo '+F.bottom);if(s.bottom>F.top-8)f.push('capsula sobre faixa');if(s.top<56)f.push('capsula sob o menu');f.push('marca '+Math.round(s.width)+'x'+Math.round(s.height)+' topo '+Math.round(s.top))}return f}""")
             print(w,h,pg,r,e)
         c.close()
-    # celular real: video
-    c=b.new_context(**p.devices['iPhone 13']);g=c.new_page();g.goto(U);g.wait_for_timeout(3500)
-    print('video',g.evaluate("[...document.querySelectorAll('video')].map(v=>[v.src.slice(-20),v.paused,v.readyState,v.videoWidth])"));g.screenshot(path=o+'/m-0.png')
+    # celular real
+    c=b.new_context(**p.devices['iPhone 13']);g=c.new_page();g.on('console',lambda m:print(m.type,m.text) if m.type=='error' else 0);g.goto(U);g.wait_for_timeout(3500);g.screenshot(path=o+'/m-0.png')
     g.evaluate("document.querySelectorAll('[data-revela]').forEach(e=>e.classList.add('visto'));document.querySelectorAll('img').forEach(i=>i.decode&&i.src&&i.decode().catch(()=>0))");g.wait_for_timeout(1500)
     g.add_style_tag(content='.topo{display:none!important}')
     for s in('trabalhos','artista','processo','consultoria','prints'): g.locator('#'+s).screenshot(path=f'{o}/m-{s}.png')

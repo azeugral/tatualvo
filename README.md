@@ -8,15 +8,14 @@ Prévia do site do tatuador Alvaro "Alvo" (Curitiba, PR). HTML, CSS e JS puros. 
 |---|---|
 | Textos, lista de trabalhos, páginas | `tools/montar.py`, depois `python tools/montar.py` (gera `index.html` e `pedido.html`; não editar à mão) |
 | Fotos | `tools/prep.py` (recortes a partir de `../_ref/ig`) → `assets/obras/` |
-| Marca ALVO em vetor | `tools/marca.py` → `assets/img/marca.svg` |
-| Fundo de mechas | `assets/js/mechas.js` (WebGL no computador) |
-| Vídeos do celular | `python tools/gravar.py` com `python tools/servir.py` aberto (porta 8798). Regravar depois de mexer no fundo |
+| Marca e desenhos do fundo | `python tools/cartao.py` extrai tudo em vetor do PDF do cartão (`../_ref/cliente-17-12`) → `assets/img/marca.svg`, `assets/arte/` |
+| Fundo vivo (posição das figuras, luz) | `assets/js/arte.js`, uma cena por seção |
 | Pedido e mensagem do WhatsApp | `assets/js/pedido.js` |
 | Cache | subir `V` em `tools/montar.py` depois de mudar CSS, JS, vídeo ou imagem |
 
 ## CONFIRMAR
 
-- Uso da marca ALVO desenhada por ele como logo oficial.
+- Cor da logo: no PDF ela está em azul (parece marcação de acabamento); o site usa dourado.
 - Endereço do estúdio (o site só diz Curitiba).
 - Valor do sinal.
 - Se faz cobertura (o pedido não pergunta).

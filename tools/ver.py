@@ -8,6 +8,6 @@ with sync_playwright() as p:
         g.goto(U);g.wait_for_timeout(4200);g.screenshot(path=f'{o}/{n}-0.png')
         g.evaluate("document.querySelectorAll('[data-revela]').forEach(e=>e.classList.add('visto'))");g.wait_for_timeout(1200)
         for i,s in enumerate(['trabalhos','artista','processo','consultoria','prints']):
-            g.locator('#'+s).screenshot(path=f'{o}/{n}-{s}.png')
-        g.evaluate("document.querySelector('.final').scrollIntoView({behavior:'instant'})");g.wait_for_timeout(1500);g.screenshot(path=f'{o}/{n}-final.png')
+            g.evaluate("s=>document.getElementById(s).scrollIntoView({behavior:'instant'})",s);g.wait_for_timeout(2600);g.screenshot(path=f'{o}/{n}-{s}.png')
+        g.evaluate("document.querySelector('.final').scrollIntoView({behavior:'instant'})");g.wait_for_timeout(2800);g.screenshot(path=f'{o}/{n}-final.png')
         g.goto(U+'pedido.html?ref=flor');g.wait_for_timeout(2500);g.screenshot(path=f'{o}/{n}-pedido.png')
